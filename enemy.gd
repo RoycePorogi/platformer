@@ -6,29 +6,22 @@ const GRAVITY = 1000
 var direction = -1
 var is_dead = false
 
+var facing = 1
 func _physics_process(delta):
-	if is_dead:
-		return
-
-	# Apply gravity
-	if not is_on_floor():
-		velocity.y += GRAVITY * delta
-
-	# Update RayCast2D to always point in moving direction
-	$WallCheck.target_position.x = 16 * direction
-
-	# Turn at walls
-	if $WallCheck.is_colliding():
-		direction *= -1
-		velocity.x = direction * SPEED
-
-	# Move left/right
-	velocity.x = direction * SPEED
-
-	# Flip sprite
-	$AnimatedSprite2D.flip_h = direction > 0
-
+	velocity.y += GRAVITY * delta
+	velocity.x = facing * SPEED
+	$AnimatedSprite2D.flip_h = velocity.x > 0
 	move_and_slide()
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		if collision.get_collider().name == "Player":
+			collision.get_collider()
+		if collision.get_normal().x != 0:
+			facing = sign(collision.get_normal().x)
+			velocity.y = -100
+	if position.y > 10000:
+		queue_free()
+
 
 func squish():
 	if is_dead:

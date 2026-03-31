@@ -149,7 +149,7 @@ layer_1/name = "Layer1"
 position = Vector2(295.00003, 700.00006)
 
 [node name="enemy" parent="." unique_id=669203444 instance=ExtResource("4_0b4ue")]
-position = Vector2(1174, 738)
+position = Vector2(37, 388)
 
 [node name="enemy4" parent="." unique_id=857108465 instance=ExtResource("4_0b4ue")]
 position = Vector2(5138, 738)
@@ -164,7 +164,7 @@ position = Vector2(6054, 738)
 position = Vector2(7487, 740)
 
 [node name="enemy2" parent="." unique_id=333378103 instance=ExtResource("4_0b4ue")]
-position = Vector2(2735, 545)
+position = Vector2(-336, 462)
 
 [node name="enemy3" parent="." unique_id=1682381853 instance=ExtResource("4_0b4ue")]
 position = Vector2(4017, 734)
