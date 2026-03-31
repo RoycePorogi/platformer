@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://btjqlkdx41k1k"]
+
+[ext_resource type="Script" uid="uid://beorcrxaddtrj" path="res://ending cutscene.gd" id="1_ktdbp"]
+
+[node name="Control" type="Control" unique_id=1570394869]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ktdbp")
+
+[node name="ending success cutscene" type="Label" parent="." unique_id=57036816]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="." unique_id=196053012]

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://drq8y740st1ie"]
+
+[ext_resource type="Script" uid="uid://cnb2lvrduogoc" path="res://CutsceneFail.gd" id="1_ryv3n"]
+
+[node name="Control" type="Control" unique_id=341255701]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ryv3n")
+
+[node name="failure" type="Label" parent="." unique_id=174932777]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="." unique_id=944356546]

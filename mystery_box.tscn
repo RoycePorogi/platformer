@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://d2dg2qyxfq1ej"]
+
+[ext_resource type="Script" uid="uid://1hqk63elt1rk" path="res://mystery_box.gd" id="1_eb6tb"]
+[ext_resource type="PackedScene" uid="uid://dyfjarln2ph88" path="res://coin.tscn" id="2_rl65j"]
+[ext_resource type="Texture2D" uid="uid://6emu4b68540c" path="res://mystery box for platform game.png" id="2_yynod"]
+[ext_resource type="PackedScene" uid="uid://bmv77ui3tdlj2" path="res://powerup.tscn" id="3_djt7h"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rl65j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_djt7h"]
+size = Vector2(34, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rl65j"]
+size = Vector2(34, 1.5)
+
+[node name="mystery_box" type="StaticBody2D" unique_id=97444507]
+physics_material_override = SubResource("PhysicsMaterial_rl65j")
+script = ExtResource("1_eb6tb")
+coin_scene = ExtResource("2_rl65j")
+power_scene = ExtResource("3_djt7h")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1437450221]
+texture = ExtResource("2_yynod")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2045446225]
+position = Vector2(15, -15)
+shape = SubResource("RectangleShape2D_djt7h")
+
+[node name="HitDetector" type="Area2D" parent="." unique_id=228649018]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitDetector" unique_id=1690674818]
+position = Vector2(15, 2.75)
+shape = SubResource("RectangleShape2D_rl65j")
+
+[connection signal="body_entered" from="HitDetector" to="." method="_on_hit_detector_body_entered"]

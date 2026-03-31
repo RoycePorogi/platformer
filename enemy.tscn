@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://1g43dvmxf5hh"]
+
+[ext_resource type="Script" uid="uid://85mlrsgtuybb" path="res://enemy.gd" id="1_7k104"]
+[ext_resource type="Texture2D" uid="uid://tjd72kudwe38" path="res://platformer enemy animation.png" id="2_4gyqm"]
+[ext_resource type="Script" uid="uid://ds0asteflxt4x" path="res://stomp_box.gd" id="3_qi2p4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qi2p4"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iifgy"]
+atlas = ExtResource("2_4gyqm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_epg4t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qi2p4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iifgy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4gyqm"]
+radius = 17.0
+height = 64.12041
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iifgy"]
+radius = 7.0709896
+height = 54.58937
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qi2p4"]
+height = 64.0
+
+[node name="enemy" type="CharacterBody2D" unique_id=669203444]
+script = ExtResource("1_7k104")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1880587554]
+sprite_frames = SubResource("SpriteFrames_epg4t")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=771544663]
+position = Vector2(-1, 12)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4gyqm")
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=29733883]
+position = Vector2(-38, 19)
+target_position = Vector2(-40, 6)
+
+[node name="StompBox" type="Area2D" parent="." unique_id=1509955582]
+rotation = -0.14660765
+script = ExtResource("3_qi2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompBox" unique_id=556147163]
+position = Vector2(-0.29216647, 1.9785447)
+rotation = 1.7051867
+shape = SubResource("CapsuleShape2D_iifgy")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1747000628]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=1757780563]
+position = Vector2(-2, 15)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_qi2p4")
+
+[connection signal="body_entered" from="StompBox" to="." method="_on_stomp_box_body_entered"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

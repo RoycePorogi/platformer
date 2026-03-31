@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cynt4s0e1xs18"]
+
+[ext_resource type="Script" uid="uid://cwoymr4iflkxw" path="res://default_ending_cutscene.gd" id="1_n4gxi"]
+
+[node name="Control" type="Control" unique_id=744892637]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_n4gxi")
+
+[node name="default_ending" type="Label" parent="." unique_id=331837862]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Timer" type="Timer" parent="." unique_id=748502557]
